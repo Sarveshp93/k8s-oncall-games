@@ -1,0 +1,61 @@
+{
+  "title": "K8s: RBAC \u2013 Fix the Oncall kubeconfig",
+  "description": "On-call account lost visibility. Restore read access across namespaces without granting writes.",
+  "details": {
+    "intro": {
+      "text": "00-intro.md",
+      "code": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "See the failure",
+        "text": "step1/text.md",
+        "verify": "step1/verify.sh"
+      },
+      {
+        "title": "Grant least-privilege",
+        "text": "step2/text.md",
+        "verify": "step2/verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    },
+    "assets": {
+      "host01": [
+        {
+          "file": "k8s.sh",
+          "target": "/opt",
+          "chmod": "+x"
+        },
+        {
+          "file": "init.sh",
+          "target": "/opt",
+          "chmod": "+x"
+        },
+        {
+          "file": "wait-init.sh",
+          "target": "/opt",
+          "chmod": "+x"
+        },
+        {
+          "file": "step1/verify.sh",
+          "target": "/opt",
+          "chmod": "+x"
+        },
+        {
+          "file": "step2/verify.sh",
+          "target": "/opt",
+          "chmod": "+x"
+        },
+        {
+          "file": "sample-workload.yaml",
+          "target": "/opt"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  }
+}
